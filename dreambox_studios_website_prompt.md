@@ -1,7 +1,7 @@
 # Project Prompt: Dreambox Studios — Quiet-Luxury Fine-Art Monograph & Cinema Atelier
 
 ## CRITICAL EXECUTION RULES (READ FIRST)
-- **DO NOT read, open, inspect, base64-encode, or load any image or video files** from `/Photos`, `/Dreambox studio vedio`, `/reference vedio`, `/public/assets`, or `Dreambox logo.jpg` into your context—only list filenames if needed, or reference clean relative paths (`/logo/logo.jpg`, `/assets/gallery/photo-1.png`–`photo-44.png`, `/assets/videos/reel-1.mp4`–`reel-7.mp4`).
+- **DO NOT read, open, inspect, base64-encode, or load any image or video files** from `/Photos`, `/Dreambox studio vedio`, `/reference vedio`, `/public/assets`, `logo.png`, or `Dreambox logo.jpg` into your context—only list filenames if needed, or reference clean relative paths (`/logo/logo.png`, `/assets/gallery/photo-1.png`–`photo-44.png`, `/assets/videos/reel-1.mp4`–`reel-7.mp4`).
 - **Use ONLY Dreambox Studios photography and cinema reels** (weddings, pre-weddings, model & fashion editorials, maternity, family milestones, and portraits)—zero interior/wall decor images.
 - **Strict Aspect-Ratio Integrity:** Every `720×1280` (`9:16`) video must render in an exact `9:16` or full-bleed mobile viewport with zero black bars or head clipping; every portrait photograph must render in `aspect-[4/5]` / `aspect-[3/4]` with face-safe `object-[50%_18%]` framing (and `object-contain` inside fullscreen viewers).
 
@@ -30,7 +30,7 @@ Design the Dreambox Studios digital flagship (`@dreambox_studio.in`, Bangalore) 
 ## 2. Page Flow & Sections
 
 ### Phase 0: 2-Second Signature Logo Reveal (Every Load & Refresh)
-- Quiet `#FAF9F6` warm ivory screen with `/logo/logo.jpg` centered inside a hairline `1px` antique-umber progress ring completing in `2000ms` on initial load and every page refresh—then dissolving softly into the Hero.
+- Quiet `#FAF9F6` warm ivory screen with `/logo/logo.png` centered prominently (`h-48 w-48` / `sm:h-56 sm:w-56`) inside a hairline `1px` antique-umber progress ring completing in `2000ms` on initial load and every page refresh—then dissolving softly into the Hero.
 
 ### Section 1: Whisper-Quiet Header & Mobile Hairline Dock
 - Transparent over hero transitioning to `bg-[#FAF9F6]/92 backdrop-blur-md` with a `1px` hairline border on scroll.

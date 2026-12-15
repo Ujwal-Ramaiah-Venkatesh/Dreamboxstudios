@@ -312,9 +312,16 @@ export default function ContactAndFooter({
       {/* Quiet Museum Footer */}
       <footer className="border-t border-[#E5E0D8] bg-white px-5 pb-24 pt-10 text-[10px] uppercase tracking-[0.2em] text-[#66635E] sm:px-10 lg:pb-12">
         <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-6 md:flex-row md:items-center">
-          <span>
-            {STUDIO_INFO.name} · {STUDIO_INFO.city}
-          </span>
+          <div className="flex items-center gap-3">
+            <img
+              src="/logo/logo.png"
+              alt="Dreambox Studios"
+              className="h-8 w-8 rounded-full border border-[#E5E0D8] bg-white object-contain p-0.5"
+            />
+            <span>
+              {STUDIO_INFO.name} · {STUDIO_INFO.city}
+            </span>
+          </div>
 
           <div className="flex flex-wrap gap-6">
             {NAV_ITEMS.map((item) => (

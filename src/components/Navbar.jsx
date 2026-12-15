@@ -3,7 +3,7 @@ import { NAV_ITEMS } from '../data/studioData';
 
 export default function Navbar({ onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
-  const [logoSrc, setLogoSrc] = useState('/logo/logo.jpg');
+  const [logoSrc, setLogoSrc] = useState('/logo/logo.png');
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);
@@ -34,9 +34,9 @@ export default function Navbar({ onNavigate }) {
           <img
             src={logoSrc}
             alt="Dreambox Studios"
-            onError={() => setLogoSrc('/logo/logo.png')}
-            className={`h-8 w-8 rounded-full border object-cover ${
-              scrolled ? 'border-[#E5E0D8]' : 'border-white/30'
+            onError={() => setLogoSrc('/logo/logo.jpg')}
+            className={`h-10 w-10 rounded-full border object-contain p-0.5 sm:h-11 sm:w-11 ${
+              scrolled ? 'border-[#E5E0D8] bg-white' : 'border-white/25 bg-white/90'
             }`}
           />
           <div className="flex flex-col leading-none">
