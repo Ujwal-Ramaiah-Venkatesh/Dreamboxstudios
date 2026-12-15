@@ -11,8 +11,8 @@ Thumbs.db
 Photos/
 Dreambox studio vedio/
 reference vedio/
-Dreambox logo.jpg
-logo.png
+/Dreambox logo.jpg
+/logo.png
 
 # Videos exceeding GitHub's 100 MB single-file limit (require Git LFS if hosted in Git)
 public/assets/videos/reel-1.mp4
