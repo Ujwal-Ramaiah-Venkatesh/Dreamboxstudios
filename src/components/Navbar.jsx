@@ -25,17 +25,17 @@ export default function Navbar({ onNavigate }) {
       }`}
     >
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 sm:px-10">
-        {/* Left Wordmark + Subtle Monogram */}
+        {/* Left Wordmark + Subtle Animated Monogram */}
         <a
           href="#top"
           onClick={(e) => handleLinkClick(e, '#top')}
-          className="flex items-center gap-3 focus:outline-none"
+          className="group flex items-center gap-3 focus:outline-none"
         >
           <img
             src={logoSrc}
             alt="Dreambox Studios"
             onError={() => setLogoSrc('/logo/logo.jpg')}
-            className={`h-10 w-10 rounded-full border object-contain p-0.5 sm:h-11 sm:w-11 ${
+            className={`h-10 w-10 rounded-full border object-contain p-0.5 transition-transform duration-500 group-hover:scale-105 sm:h-11 sm:w-11 ${
               scrolled ? 'border-[#E5E0D8] bg-white' : 'border-white/25 bg-white/90'
             }`}
           />
