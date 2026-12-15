@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Local OS & editor files
+.DS_Store
+Thumbs.db
+
+# Raw unoptimized source media folders (already synced to public/)
+Photos/
+Dreambox studio vedio/
+reference vedio/
+Dreambox logo.jpg
+
+# Videos exceeding GitHub's 100 MB single-file limit (require Git LFS if hosted in Git)
+public/assets/videos/reel-1.mp4
+public/assets/videos/reel-3.mp4
+public/assets/videos/reel-4.mp4
+public/assets/videos/reel-7.mp4

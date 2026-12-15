@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-gallery: #ffffff;
+    --bg-alabaster: #faf8f5;
+    --bg-stone: #f3f1ec;
+    --border-hairline: #e4e0d8;
+    --ink-charcoal: #161618;
+    --ink-slate: #52525b;
+    --accent-bronze: #8b5e3c;
+    --accent-umber: #6f4e37;
+    --band-charcoal: #141416;
+  }
+
+  html {
+    background-color: #ffffff;
+    color: #161618;
+    scroll-behavior: auto;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #161618;
+    overflow-x: hidden;
+  }
+}
+
+.perspective-2000 {
+  perspective: 2000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Custom neutral gallery scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #faf8f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4cec3;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5e3c;
+}
