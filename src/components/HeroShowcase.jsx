@@ -93,7 +93,7 @@ export default function HeroShowcase({ onViewPackages, onBookConsultation, onVie
               loop
               playsInline
               preload="metadata"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-[50%_20%]"
             />
 
             {/* Mobile Contrast Scrim (Light subtle edge fade only on desktop) */}

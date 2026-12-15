@@ -86,7 +86,7 @@ export default function CinemaDarkroomBand() {
               onClick={() => setActiveVideoReel(reel)}
               className="group w-[235px] shrink-0 snap-start cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#1E1E22] p-2.5 transition-all hover:border-[#D2B49C]/60 sm:w-[270px]"
             >
-              <div className="relative aspect-[9/14] w-full overflow-hidden rounded-xl bg-black">
+              <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-black">
                 <video
                   src={reel.videoSrc}
                   poster={reel.poster}
@@ -240,7 +240,7 @@ export default function CinemaDarkroomBand() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-[#141416] p-3 shadow-2xl sm:p-4"
+              className="relative max-h-[92svh] w-full max-w-md overflow-y-auto rounded-2xl border border-white/15 bg-[#141416] p-3 shadow-2xl sm:p-4"
             >
               <button
                 type="button"
@@ -251,14 +251,16 @@ export default function CinemaDarkroomBand() {
                 <X className="h-4 w-4" />
               </button>
 
-              <video
-                src={activeVideoReel.videoSrc}
-                poster={activeVideoReel.poster}
-                controls
-                autoPlay
-                playsInline
-                className="max-h-[75vh] w-full rounded-xl bg-black"
-              />
+              <div className="mx-auto aspect-[9/16] h-[64svh] max-h-[660px] w-auto overflow-hidden rounded-xl bg-black">
+                <video
+                  src={activeVideoReel.videoSrc}
+                  poster={activeVideoReel.poster}
+                  controls
+                  autoPlay
+                  playsInline
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 pb-1">
                 <div>

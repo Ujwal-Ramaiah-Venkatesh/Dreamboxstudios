@@ -68,7 +68,7 @@ export default function PortfolioGrid({ onBookSimilar }) {
               >
                 <div className="relative overflow-hidden">
                   {isVideo ? (
-                    <div className={`${item.tall ? 'aspect-[3/4]' : 'aspect-[4/5]'} relative w-full bg-[#141416]`}>
+                    <div className="relative aspect-[9/16] w-full bg-[#141416]">
                       <video
                         src={item.videoSrc}
                         poster={item.src}
@@ -136,40 +136,42 @@ export default function PortfolioGrid({ onBookSimilar }) {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative grid w-full max-w-4xl overflow-hidden rounded-2xl border border-[#E4E0D8] bg-white shadow-2xl md:grid-cols-12"
+              className="relative grid max-h-[90svh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#E4E0D8] bg-white shadow-2xl md:grid-cols-12 md:overflow-hidden"
             >
               <button
                 type="button"
                 aria-label="Close lightbox"
                 onClick={() => setSelectedItem(null)}
-                className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E0D8] bg-white/90 text-[#161618] hover:border-[#8B5E3C]"
+                className="absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E0D8] bg-white/95 text-[#161618] shadow-sm hover:border-[#8B5E3C]"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="flex items-center justify-center bg-[#141416] md:col-span-7">
+              <div className="flex items-center justify-center bg-[#141416] p-3 sm:p-4 md:col-span-6">
                 {selectedItem.mediaType === 'video' ? (
-                  <video
-                    src={selectedItem.videoSrc}
-                    poster={selectedItem.src}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="max-h-[75vh] w-full bg-black object-contain"
-                  />
+                  <div className="aspect-[9/16] h-[54svh] max-h-[600px] w-auto overflow-hidden rounded-xl bg-black md:h-[74vh]">
+                    <video
+                      src={selectedItem.videoSrc}
+                      poster={selectedItem.src}
+                      controls
+                      autoPlay
+                      playsInline
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 ) : (
                   <StudioImage
                     src={selectedItem.src}
                     alt={selectedItem.title}
                     fit="contain"
-                    className="max-h-[75vh] w-full bg-[#141416] md:h-full"
+                    className="h-[50svh] max-h-[640px] w-full rounded-xl bg-[#141416] md:h-[74vh]"
                     fallbackTitle={selectedItem.title}
                     fallbackSubtitle={selectedItem.location}
                   />
                 )}
               </div>
 
-              <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-5">
+              <div className="flex flex-col justify-between p-5 sm:p-8 md:col-span-6">
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8B5E3C]">
                     <Sparkles className="h-3 w-3" />
