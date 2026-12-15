@@ -21,16 +21,6 @@ export const NAV_ITEMS = [
   { label: 'INQUIRE', href: '#contact' },
 ];
 
-export const MENU_CHAPTERS = [
-  { num: '01', label: 'Selected Real Stories', href: '#essays', preview: '/assets/gallery/photo-5.png' },
-  { num: '02', label: 'Photography & Video Archive', href: '#work', preview: '/assets/gallery/photo-6.png' },
-  { num: '03', label: 'Model & Fashion Editorial', href: '#services', preview: '/assets/gallery/photo-22.png' },
-  { num: '04', label: 'Cinema Films & Albums', href: '#stories', preview: '/assets/gallery/photo-13.png' },
-  { num: '05', label: 'Commissions & Investment', href: '#packages', preview: '/assets/gallery/photo-7.png' },
-  { num: '06', label: 'Studio Journal', href: '#journal', preview: '/assets/gallery/photo-1.png' },
-  { num: '07', label: 'Get In Touch', href: '#contact', preview: '/assets/gallery/photo-8.png' },
-];
-
 // Single signature Home Hero video (Reel 3)
 export const HERO_FEATURED_VIDEO = {
   id: 'hv3',

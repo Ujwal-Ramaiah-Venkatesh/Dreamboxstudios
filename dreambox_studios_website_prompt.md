@@ -32,10 +32,10 @@ Design the Dreambox Studios digital flagship (`@dreambox_studio.in`, Bangalore) 
 ### Phase 0: 2-Second Signature Logo Reveal (Every Load & Refresh)
 - Quiet `#FAF9F6` warm ivory screen with `/logo/logo.jpg` centered inside a hairline `1px` antique-umber progress ring completing in `2000ms` on initial load and every page refresh—then dissolving softly into the Hero.
 
-### Section 1: Whisper-Quiet Header, Full-Screen Editorial Menu Overlay & Mobile Hairline Dock
-- Transparent over hero transitioning to `bg-[#FAF9F6]/90 backdrop-blur-md` with a `1px` hairline border on scroll.
-- Clean text links (`PHOTOGRAPHY`, `FILMS`, `STORIES`, `INVESTMENT`, `INQUIRE`) + discreet `MENU` trigger opening a full-screen `#111110` split editorial overlay menu with preview portrait and studio coordinates.
-- Mobile hairline 5-tab dock (`Home`, `Stories`, `Gallery`, `Films`, `Inquire`) with subtle active underline indicator.
+### Section 1: Whisper-Quiet Header & Mobile Hairline Dock
+- Transparent over hero transitioning to `bg-[#FAF9F6]/92 backdrop-blur-md` with a `1px` hairline border on scroll.
+- Clean desktop text links (`STORIES`, `PHOTOGRAPHY`, `DISCIPLINES`, `FILMS`, `INVESTMENT`, `INQUIRE`) and a subtle mobile `INQUIRE` link—no `MENU` hamburger button or drawer needed.
+- Mobile hairline 5-tab dock (`Home`, `Stories`, `Archive`, `Films`, `Inquire`) with subtle active underline indicator.
 
 ### Section 2: Full-Screen Cinematic Video Hero (Reel 3 Only)
 - Plays **Reel 3** (`/assets/videos/reel-6.mp4`, `autoPlay muted loop playsInline`) — full-bleed on mobile, refined split/darkened composition on desktop where `9:16` fits cleanly without head clipping.
