@@ -3,28 +3,17 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --bg-gallery: #ffffff;
-    --bg-alabaster: #faf8f5;
-    --bg-stone: #f3f1ec;
-    --border-hairline: #e4e0d8;
-    --ink-charcoal: #161618;
-    --ink-slate: #52525b;
-    --accent-bronze: #8b5e3c;
-    --accent-umber: #6f4e37;
-    --band-charcoal: #141416;
-  }
-
   html {
-    background-color: #ffffff;
-    color: #161618;
+    background-color: #faf9f6;
+    color: #141413;
     scroll-behavior: auto;
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    background-color: #ffffff;
-    color: #161618;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-weight: 300;
+    background-color: #faf9f6;
+    color: #141413;
     overflow-x: hidden;
   }
 }
@@ -37,20 +26,20 @@
   transform-style: preserve-3d;
 }
 
-/* Custom neutral gallery scrollbars */
+/* Subtle museum scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #faf8f5;
+  background: #faf9f6;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4cec3;
-  border-radius: 999px;
+  background: #d8d2c7;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8b5e3c;
+  background: #7c5d43;
 }

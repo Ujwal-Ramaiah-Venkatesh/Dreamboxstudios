@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, Plus, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Check, Plus } from 'lucide-react';
 import {
   ADDONS,
   SINGLE_SESSIONS,
@@ -15,7 +15,7 @@ export default function PackagesAndQuote({
   onRequestQuote,
   onSelectSingleSession,
 }) {
-  const [tab, setTab] = useState('weddings'); // 'weddings' | 'sessions'
+  const [tab, setTab] = useState('weddings');
 
   const activePackage =
     WEDDING_PACKAGES.find((p) => p.id === selectedPackageId) || WEDDING_PACKAGES[1];
@@ -27,30 +27,30 @@ export default function PackagesAndQuote({
   const totalEstimate = activePackage.price + addonsTotal;
 
   return (
-    <section id="packages" className="bg-white px-4 py-20 sm:px-8 lg:py-24">
-      <div className="mx-auto max-w-7xl">
-        {/* Header & Tab Switcher */}
-        <div className="flex flex-col items-start justify-between gap-6 border-b border-[#E4E0D8] pb-8 md:flex-row md:items-end">
+    <section
+      id="packages"
+      className="border-t border-[#E5E0D8] bg-white px-5 py-24 sm:px-10 lg:py-32"
+    >
+      <div className="mx-auto max-w-[1400px]">
+        {/* Architectural Header & Hairline Tab Switcher */}
+        <div className="flex flex-col justify-between gap-6 border-b border-[#E5E0D8] pb-8 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8B5E3C]">
-              Transparent Pricing
+            <p className="text-[10px] font-normal uppercase tracking-[0.3em] text-[#7C5D43]">
+              Commissions &amp; Investment
             </p>
-            <h2 className="mt-2 font-serif text-4xl font-normal text-[#161618] sm:text-5xl">
-              Collections &amp; Session Booking
+            <h2 className="mt-3 font-serif text-4xl font-light text-[#141413] sm:text-6xl">
+              Investment <span className="italic text-[#7C5D43]">Guide</span>
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-[#52525B]">
-              Clear investment tiers in INR with no hidden deliverables—choose a multi-day wedding collection or book a dedicated studio session.
-            </p>
           </div>
 
-          <div className="inline-flex rounded-full border border-[#E4E0D8] bg-[#FAF8F5] p-1">
+          <div className="flex items-center gap-7">
             <button
               type="button"
               onClick={() => setTab('weddings')}
-              className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-all ${
+              className={`border-b pb-1 text-[10px] uppercase tracking-[0.22em] transition-colors ${
                 tab === 'weddings'
-                  ? 'bg-[#18181B] text-white'
-                  : 'text-[#52525B] hover:text-[#161618]'
+                  ? 'border-[#7C5D43] font-medium text-[#141413]'
+                  : 'border-transparent font-light text-[#66635E] hover:text-[#141413]'
               }`}
             >
               Wedding Collections
@@ -58,21 +58,21 @@ export default function PackagesAndQuote({
             <button
               type="button"
               onClick={() => setTab('sessions')}
-              className={`rounded-full px-5 py-2 text-xs font-semibold uppercase tracking-[0.14em] transition-all ${
+              className={`border-b pb-1 text-[10px] uppercase tracking-[0.22em] transition-colors ${
                 tab === 'sessions'
-                  ? 'bg-[#18181B] text-white'
-                  : 'text-[#52525B] hover:text-[#161618]'
+                  ? 'border-[#7C5D43] font-medium text-[#141413]'
+                  : 'border-transparent font-light text-[#66635E] hover:text-[#141413]'
               }`}
             >
-              Single-Session Shoots
+              Private Studio Sessions
             </button>
           </div>
         </div>
 
         {tab === 'weddings' ? (
           <>
-            {/* 3-Column Wedding Tier Cards */}
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {/* 3-Column Architectural Wedding Guide */}
+            <div className="mt-12 grid divide-y divide-[#E5E0D8] border border-[#E5E0D8] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {WEDDING_PACKAGES.map((pkg) => {
                 const isSelected = pkg.id === activePackage.id;
                 return (
@@ -87,36 +87,33 @@ export default function PackagesAndQuote({
                         onSelectPackage(pkg.id);
                       }
                     }}
-                    className={`flex cursor-pointer flex-col justify-between rounded-2xl border p-7 transition-all duration-300 ${
-                      isSelected
-                        ? 'border-[#8B5E3C] bg-[#FAF8F5] shadow-md'
-                        : 'border-[#E4E0D8] bg-white hover:border-[#8B5E3C]/50'
+                    className={`flex cursor-pointer flex-col justify-between p-8 transition-colors sm:p-10 ${
+                      isSelected ? 'bg-[#FAF9F6]' : 'bg-white hover:bg-[#FAF9F6]/60'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-full bg-[#F3F1EC] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8B5E3C]">
-                          {pkg.tag}
-                        </span>
-                        {isSelected && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8B5E3C]">
-                            <Check className="h-3.5 w-3.5" /> Selected
-                          </span>
-                        )}
+                      <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.24em]">
+                        <span className="text-[#7C5D43]">{pkg.tag}</span>
+                        {isSelected && <span className="text-[#141413]">SELECTED</span>}
                       </div>
 
-                      <h3 className="mt-5 font-serif text-3xl text-[#161618]">{pkg.name}</h3>
-                      <p className="mt-2 font-serif text-3xl font-medium text-[#161618]">
+                      <h3 className="mt-5 font-serif text-3xl font-light text-[#141413]">
+                        {pkg.name}
+                      </h3>
+                      <p className="mt-2 font-serif text-3xl font-normal text-[#141413]">
                         {formatINR(pkg.price)}
                       </p>
-                      <p className="mt-3 text-xs leading-relaxed text-[#52525B]">
+                      <p className="mt-4 text-xs font-light leading-[1.8] text-[#66635E]">
                         {pkg.subtitle}
                       </p>
 
-                      <ul className="mt-6 space-y-3 border-t border-[#E4E0D8] pt-5">
+                      <ul className="mt-8 space-y-3 border-t border-[#E5E0D8] pt-6">
                         {pkg.features.map((feat) => (
-                          <li key={feat} className="flex items-start gap-2.5 text-xs text-[#161618]">
-                            <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8B5E3C]" />
+                          <li
+                            key={feat}
+                            className="flex items-start gap-2.5 text-xs font-light text-[#141413]/85"
+                          >
+                            <span className="mt-1.5 h-1 w-1 shrink-0 bg-[#7C5D43]" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -129,27 +126,27 @@ export default function PackagesAndQuote({
                         e.stopPropagation();
                         onSelectPackage(pkg.id);
                       }}
-                      className={`mt-7 w-full rounded-full py-3 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${
+                      className={`mt-10 w-full border py-3.5 text-[10px] uppercase tracking-[0.24em] transition-colors ${
                         isSelected
-                          ? 'bg-[#18181B] text-white'
-                          : 'border border-[#D6D0C4] bg-white text-[#161618] hover:border-[#8B5E3C] hover:text-[#8B5E3C]'
+                          ? 'border-[#141413] bg-[#141413] text-white'
+                          : 'border-[#E5E0D8] text-[#141413] hover:border-[#141413]'
                       }`}
                     >
-                      {isSelected ? 'SELECTED COLLECTION' : `CHOOSE ${pkg.name.toUpperCase()}`}
+                      {isSelected ? 'SELECTED COLLECTION' : `SELECT ${pkg.name.toUpperCase()}`}
                     </button>
                   </div>
                 );
               })}
             </div>
 
-            {/* Customize Your Coverage Add-On Calculator */}
-            <div className="mt-10 grid gap-8 rounded-3xl border border-[#E4E0D8] bg-[#FAF8F5] p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
+            {/* Quiet Bespoke Add-On Checklist */}
+            <div className="mt-12 grid gap-10 border border-[#E5E0D8] bg-[#FAF9F6] p-8 sm:p-10 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8B5E3C]">
-                  Customize Your Coverage
+                <p className="text-[10px] uppercase tracking-[0.26em] text-[#7C5D43]">
+                  Bespoke Additions
                 </p>
-                <h3 className="mt-2 font-serif text-2xl text-[#161618] sm:text-3xl">
-                  Add bespoke films, drone, or heirloom prints
+                <h3 className="mt-2 font-serif text-2xl font-light text-[#141413] sm:text-3xl">
+                  Tailor your documentation
                 </h3>
 
                 <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -160,26 +157,20 @@ export default function PackagesAndQuote({
                         key={addon.id}
                         type="button"
                         onClick={() => onToggleAddon(addon.id)}
-                        className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left transition-all ${
+                        className={`flex items-center justify-between border px-4 py-3.5 text-left transition-colors ${
                           active
-                            ? 'border-[#8B5E3C] bg-white shadow-sm'
-                            : 'border-[#E4E0D8] bg-[#F3F1EC]/70 hover:border-[#8B5E3C]/50 hover:bg-white'
+                            ? 'border-[#7C5D43] bg-white'
+                            : 'border-[#E5E0D8] bg-transparent hover:border-[#7C5D43]/60'
                         }`}
                       >
                         <div className="pr-2">
-                          <p className="text-xs font-semibold text-[#161618]">{addon.label}</p>
-                          <p className="mt-0.5 text-[11px] text-[#52525B]">
-                            +{formatINR(addon.price)} · {addon.detail}
+                          <p className="text-xs font-normal text-[#141413]">{addon.label}</p>
+                          <p className="mt-0.5 text-[10px] tracking-wide text-[#66635E]">
+                            +{formatINR(addon.price)}
                           </p>
                         </div>
-                        <span
-                          className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
-                            active
-                              ? 'border-[#18181B] bg-[#18181B] text-white'
-                              : 'border-[#D6D0C4] bg-white text-[#52525B]'
-                          }`}
-                        >
-                          {active ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                        <span className="text-[#7C5D43]">
+                          {active ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5 opacity-50" />}
                         </span>
                       </button>
                     );
@@ -187,68 +178,62 @@ export default function PackagesAndQuote({
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-white p-6 shadow-sm lg:col-span-4">
+              <div className="flex flex-col justify-between border-t border-[#E5E0D8] pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
                 <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B5E3C]">
-                    Estimated Total
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-[#7C5D43]">
+                    Estimated Commission
                   </p>
-                  <p className="mt-2 font-serif text-4xl font-medium text-[#161618]">
+                  <p className="mt-2 font-serif text-4xl font-light text-[#141413]">
                     {formatINR(totalEstimate)}
                   </p>
-                  <div className="mt-4 space-y-1.5 border-t border-[#E4E0D8] pt-4 text-xs text-[#52525B]">
-                    <div className="flex justify-between">
-                      <span>{activePackage.name}</span>
-                      <span className="font-medium text-[#161618]">
-                        {formatINR(activePackage.price)}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>Add-ons ({selectedAddons.length})</span>
-                      <span className="font-medium text-[#161618]">
-                        {formatINR(addonsTotal)}
-                      </span>
-                    </div>
-                  </div>
+                  <p className="mt-3 text-xs font-light text-[#66635E]">
+                    {activePackage.name} + {selectedAddons.length} bespoke additions
+                  </p>
                 </div>
 
                 <button
                   type="button"
                   onClick={onRequestQuote}
-                  className="mt-6 w-full rounded-full bg-[#18181B] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#6F4E37]"
+                  className="mt-8 inline-flex w-full items-center justify-center gap-2 bg-[#141413] py-4 text-[10px] font-medium uppercase tracking-[0.24em] text-white transition-colors hover:bg-[#7C5D43]"
                 >
-                  REQUEST THIS QUOTE
+                  REQUEST THIS COMMISSION
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </button>
               </div>
             </div>
           </>
         ) : (
-          /* Single-Session Storefront Cards */
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          /* Clean Architectural Private Session Index */
+          <div className="mt-12 divide-y divide-[#E5E0D8] border-b border-[#E5E0D8]">
             {SINGLE_SESSIONS.map((session) => (
               <div
                 key={session.id}
-                className="flex flex-col justify-between rounded-2xl border border-[#E4E0D8] bg-[#FAF8F5] p-6 transition-all hover:border-[#8B5E3C]/60 hover:bg-white hover:shadow-md"
+                className="flex flex-col justify-between gap-4 py-7 sm:flex-row sm:items-center"
               >
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8B5E3C]">
+                <div className="max-w-xl">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-[#7C5D43]">
                     {session.duration}
                   </p>
-                  <h3 className="mt-2 font-serif text-2xl text-[#161618]">{session.name}</h3>
-                  <p className="mt-2 font-serif text-3xl font-medium text-[#161618]">
-                    {formatINR(session.price)}
-                  </p>
-                  <p className="mt-3 text-xs leading-relaxed text-[#52525B]">
+                  <h3 className="mt-1.5 font-serif text-2xl font-normal text-[#141413] sm:text-3xl">
+                    {session.name}
+                  </h3>
+                  <p className="mt-2 text-xs font-light leading-[1.8] text-[#66635E]">
                     {session.description}
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onSelectSingleSession?.(session)}
-                  className="mt-6 w-full rounded-full bg-[#18181B] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#6F4E37]"
-                >
-                  BOOK THIS SESSION
-                </button>
+                <div className="flex items-center justify-between gap-8 sm:justify-end">
+                  <span className="font-serif text-2xl font-light text-[#141413]">
+                    {formatINR(session.price)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onSelectSingleSession?.(session)}
+                    className="inline-flex items-center gap-1.5 border-b border-[#141413] pb-0.5 text-[10px] uppercase tracking-[0.22em] text-[#141413] hover:border-[#7C5D43] hover:text-[#7C5D43]"
+                  >
+                    INQUIRE <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>

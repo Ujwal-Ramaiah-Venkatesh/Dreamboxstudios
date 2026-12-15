@@ -4,21 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        gallery: '#FFFFFF',
-        alabaster: '#FAF8F5',
-        stone: '#F3F1EC',
-        hairline: '#E4E0D8',
-        charcoal: '#161618',
-        slateink: '#52525B',
-        bronze: {
-          DEFAULT: '#8B5E3C',
-          deep: '#6F4E37',
-        },
-        darkband: '#141416',
+        ivory: '#FAF9F6',
+        museum: '#FFFFFF',
+        stone: '#F2EFE9',
+        hairline: '#E5E0D8',
+        espresso: '#141413',
+        warmgray: '#66635E',
+        umber: '#7C5D43',
+        darkroom: '#0E0E0F',
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
     },
   },

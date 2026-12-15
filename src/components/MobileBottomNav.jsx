@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Home, Image as ImageIcon, LayoutGrid, Phone } from 'lucide-react';
+import { BookOpen, Film, Home, Image as ImageIcon, Mail } from 'lucide-react';
 
 const APP_TABS = [
   { id: 'home', label: 'Home', href: '#top', icon: Home },
-  { id: 'stories', label: 'Stories', href: '#essays', icon: LayoutGrid },
-  { id: 'gallery', label: 'Gallery', href: '#work', icon: ImageIcon },
-  { id: 'packages', label: 'Packages', href: '#packages', icon: BookOpen },
-  { id: 'contact', label: 'Contact', href: '#contact', icon: Phone },
+  { id: 'stories', label: 'Stories', href: '#essays', icon: BookOpen },
+  { id: 'gallery', label: 'Archive', href: '#work', icon: ImageIcon },
+  { id: 'films', label: 'Films', href: '#stories', icon: Film },
+  { id: 'contact', label: 'Inquire', href: '#contact', icon: Mail },
 ];
 
 export default function MobileBottomNav({ onNavigate }) {
@@ -17,7 +17,7 @@ export default function MobileBottomNav({ onNavigate }) {
       { id: 'home', selector: '#top' },
       { id: 'stories', selector: '#essays' },
       { id: 'gallery', selector: '#work' },
-      { id: 'packages', selector: '#packages' },
+      { id: 'films', selector: '#stories' },
       { id: 'contact', selector: '#contact' },
     ];
 
@@ -45,10 +45,10 @@ export default function MobileBottomNav({ onNavigate }) {
 
   return (
     <nav
-      aria-label="Mobile App Navigation"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E4E0D8] bg-white/95 px-2 pb-2 pt-1.5 shadow-[0_-8px_28px_rgba(22,22,24,0.06)] backdrop-blur-lg lg:hidden"
+      aria-label="Mobile Navigation"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-[#E5E0D8] bg-[#FAF9F6]/95 px-2 pb-2 pt-2 backdrop-blur-md lg:hidden"
     >
-      <div className="mx-auto grid max-w-md grid-cols-5 gap-1">
+      <div className="mx-auto grid max-w-md grid-cols-5">
         {APP_TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -57,26 +57,24 @@ export default function MobileBottomNav({ onNavigate }) {
               key={tab.id}
               type="button"
               onClick={() => handleTap(tab)}
-              className="flex flex-col items-center justify-center py-0.5 focus:outline-none"
+              className="relative flex flex-col items-center justify-center py-0.5 focus:outline-none"
             >
-              <span
-                className={`flex h-8 w-14 items-center justify-center rounded-xl transition-colors ${
-                  isActive
-                    ? 'bg-[#F4ECE9] text-[#8B5E3C]'
-                    : 'text-[#52525B]'
+              <Icon
+                className={`h-[17px] w-[17px] transition-colors ${
+                  isActive ? 'text-[#7C5D43]' : 'text-[#66635E]'
                 }`}
-              >
-                <Icon className="h-[18px] w-[18px]" strokeWidth={isActive ? 2.1 : 1.7} />
-              </span>
+                strokeWidth={isActive ? 1.8 : 1.3}
+              />
               <span
-                className={`mt-1 text-[10px] leading-none tracking-wide ${
-                  isActive
-                    ? 'font-semibold text-[#161618]'
-                    : 'font-medium text-[#52525B]'
+                className={`mt-1.5 text-[9px] uppercase tracking-[0.18em] ${
+                  isActive ? 'font-medium text-[#141413]' : 'font-light text-[#66635E]'
                 }`}
               >
                 {tab.label}
               </span>
+              {isActive && (
+                <span className="mt-1 h-[1px] w-4 bg-[#7C5D43]" />
+              )}
             </button>
           );
         })}

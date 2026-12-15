@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpenText, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import StudioImage from './StudioImage';
 import { JOURNAL_GUIDES } from '../data/studioData';
 
@@ -8,64 +8,57 @@ export default function JournalSection() {
   const [activeGuide, setActiveGuide] = useState(null);
 
   return (
-    <section id="journal" className="bg-white px-4 py-20 sm:px-8 lg:py-24">
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#E4E0D8] pb-8 md:flex-row md:items-end">
+    <section
+      id="journal"
+      className="border-t border-[#E5E0D8] bg-white px-5 py-24 sm:px-10 lg:py-32"
+    >
+      <div className="mx-auto max-w-[1400px]">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#E5E0D8] pb-8 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8B5E3C]">
-              Studio Journal &amp; Prep Guides
+            <p className="text-[10px] font-normal uppercase tracking-[0.3em] text-[#7C5D43]">
+              Editorial Notes
             </p>
-            <h2 className="mt-2 font-serif text-4xl font-normal text-[#161618] sm:text-5xl">
-              Planning notes for better photographs
+            <h2 className="mt-3 font-serif text-4xl font-light text-[#141413] sm:text-6xl">
+              Studio <span className="italic text-[#7C5D43]">Journal</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm text-[#52525B]">
-            Practical lighting, wardrobe, and timeline insights from our Bangalore studio team.
+          <p className="max-w-sm text-xs font-light leading-[1.8] text-[#66635E]">
+            Quiet reflections on daylight, wardrobe, and planning timelines from our Bangalore atelier.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-10 md:grid-cols-3 lg:gap-12">
           {JOURNAL_GUIDES.map((guide) => (
             <article
               key={guide.id}
               onClick={() => setActiveGuide(guide)}
-              className="group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-[#E4E0D8] bg-[#FAF8F5] transition-all hover:border-[#8B5E3C]/60 hover:bg-white hover:shadow-md"
+              className="group cursor-pointer"
             >
-              <div>
-                <div className="overflow-hidden">
-                  <StudioImage
-                    src={guide.src}
-                    alt={guide.title}
-                    className="aspect-[4/5] w-full"
-                    imgClassName="transition-transform duration-700 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8B5E3C]">
-                    <span>{guide.tag}</span>
-                    <span className="text-[#52525B]">{guide.readTime}</span>
-                  </div>
-                  <h3 className="mt-2.5 font-serif text-2xl leading-snug text-[#161618]">
-                    {guide.title}
-                  </h3>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#52525B]">
-                    {guide.excerpt}
-                  </p>
-                </div>
+              <div className="overflow-hidden bg-[#F2EFE9]">
+                <StudioImage
+                  src={guide.src}
+                  alt={guide.title}
+                  className="aspect-[4/5] w-full"
+                  imgClassName="transition-transform duration-1000 group-hover:scale-[1.03]"
+                />
               </div>
 
-              <div className="px-6 pb-6">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#161618] group-hover:text-[#8B5E3C]">
-                  <BookOpenText className="h-3.5 w-3.5" />
-                  READ GUIDE
-                </span>
+              <div className="mt-5">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-[#7C5D43]">
+                  {guide.tag} · {guide.readTime}
+                </p>
+                <h3 className="mt-2 font-serif text-2xl font-normal leading-snug text-[#141413] transition-colors group-hover:text-[#7C5D43]">
+                  {guide.title}
+                </h3>
+                <p className="mt-2 text-xs font-light leading-[1.8] text-[#66635E]">
+                  {guide.excerpt}
+                </p>
               </div>
             </article>
           ))}
         </div>
       </div>
 
-      {/* Article Reader Modal */}
       <AnimatePresence>
         {activeGuide && (
           <motion.div
@@ -73,28 +66,28 @@ export default function JournalSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveGuide(null)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-[#141416]/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#0E0E0F]/88 p-4 backdrop-blur-sm"
           >
             <motion.div
-              initial={{ scale: 0.96, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.96, opacity: 0 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-[#E4E0D8] bg-white p-6 shadow-2xl sm:p-8"
+              className="relative max-h-[90svh] w-full max-w-2xl overflow-y-auto bg-[#FAF9F6] p-6 sm:p-10"
             >
               <button
                 type="button"
                 aria-label="Close article"
                 onClick={() => setActiveGuide(null)}
-                className="absolute right-5 top-5 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E4E0D8] text-[#161618] hover:border-[#8B5E3C]"
+                className="sticky float-right top-0 inline-flex items-center gap-1 bg-[#FAF9F6] px-2 py-1 text-[10px] uppercase tracking-[0.22em] text-[#141413] hover:text-[#7C5D43]"
               >
-                <X className="h-4 w-4" />
+                CLOSE <X className="h-4 w-4 stroke-[1.4]" />
               </button>
 
-              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8B5E3C]">
+              <p className="text-[10px] uppercase tracking-[0.24em] text-[#7C5D43]">
                 {activeGuide.tag} · {activeGuide.readTime}
               </p>
-              <h3 className="mt-2 pr-8 font-serif text-3xl text-[#161618]">
+              <h3 className="mt-2 pr-12 font-serif text-3xl font-light text-[#141413]">
                 {activeGuide.title}
               </h3>
 
@@ -102,10 +95,10 @@ export default function JournalSection() {
                 src={activeGuide.src}
                 alt={activeGuide.title}
                 fit="contain"
-                className="mt-5 max-h-[42vh] w-full rounded-xl bg-[#F3F1EC]"
+                className="mt-6 max-h-[42vh] w-full bg-[#F2EFE9]"
               />
 
-              <div className="mt-5 space-y-4 text-sm leading-relaxed text-[#52525B]">
+              <div className="mt-6 space-y-4 text-sm font-light leading-[1.85] text-[#66635E]">
                 {activeGuide.body.map((para, i) => (
                   <p key={i}>{para}</p>
                 ))}

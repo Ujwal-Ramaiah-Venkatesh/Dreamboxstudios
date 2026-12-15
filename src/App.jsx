@@ -7,7 +7,6 @@ import HeroShowcase from './components/HeroShowcase';
 import BrandManifesto from './components/BrandManifesto';
 import StoryEssaysSection from './components/StoryEssaysSection';
 import PortfolioGrid from './components/PortfolioGrid';
-import ColorGradingShowcase from './components/ColorGradingShowcase';
 import ServicesSection from './components/ServicesSection';
 import CinemaDarkroomBand from './components/CinemaDarkroomBand';
 import PackagesAndQuote from './components/PackagesAndQuote';
@@ -26,7 +25,7 @@ export default function App() {
 
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 1.0,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });
@@ -49,7 +48,7 @@ export default function App() {
     const el = document.querySelector(selector);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -64 });
+      lenisRef.current.scrollTo(el, { offset: 0 });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -65,25 +64,24 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#161618]">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#141413]">
       {/* Phase 0: 2-Second Logo Splash Screen on Load & Every Refresh */}
       {!splashDone && <LogoSplash onComplete={() => setSplashDone(true)} />}
 
-      {/* Section 1: Sticky App-Style Editorial Header */}
+      {/* Section 1: Whisper-Quiet Transparent Header & Full-Screen Menu Overlay */}
       <Navbar onNavigate={scrollToTarget} />
 
       <main>
-        {/* Section 2: Split-Editorial Reel 3 Video Hero + Credibility Bar */}
+        {/* Section 2: Full-Screen Reel 3 Cinema Hero */}
         <HeroShowcase
-          onViewPackages={() => scrollToTarget('#packages')}
-          onBookConsultation={() => scrollToTarget('#contact')}
-          onViewWork={() => scrollToTarget('#work')}
+          onExploreStories={() => scrollToTarget('#essays')}
+          onInquire={() => scrollToTarget('#contact')}
         />
 
-        {/* Brand Manifesto Band (House On The Clouds Editorial Philosophy) */}
+        {/* Section 3: Brand Manifesto */}
         <BrandManifesto />
 
-        {/* Section 3: Asymmetric Curated Real Story Essays & Monographs */}
+        {/* Section 4: Asymmetric Real Stories (Monograph Spreads) */}
         <StoryEssaysSection
           onInquireStory={(note) => {
             setCustomSessionNote(note);
@@ -91,7 +89,7 @@ export default function App() {
           }}
         />
 
-        {/* Section 4: Filterable Photos & Videos Gallery */}
+        {/* Section 5: Borderless Photography & Videos Archive */}
         <PortfolioGrid
           onBookSimilar={(note) => {
             setCustomSessionNote(note);
@@ -99,7 +97,7 @@ export default function App() {
           }}
         />
 
-        {/* Section 5: Comprehensive Creative Branches & Services */}
+        {/* Section 6: Typographic Creative Disciplines Index */}
         <ServicesSection
           onInquireService={(title) => {
             setCustomSessionNote(`Service Inquiry: ${title}`);
@@ -107,13 +105,10 @@ export default function App() {
           }}
         />
 
-        {/* Section 6: Interactive Color-Grading & Light Study */}
-        <ColorGradingShowcase />
-
-        {/* Section 7: Matte Darkroom Cinema Reels & 3D Lay-Flat Album */}
+        {/* Section 7: Matte Darkroom Cinema Films & Hand-Bound Album */}
         <CinemaDarkroomBand />
 
-        {/* Section 8: Transparent Packages, Single Sessions & Quote Builder */}
+        {/* Section 8: Understated Commissions & Investment Guide */}
         <PackagesAndQuote
           selectedPackageId={selectedPackageId}
           onSelectPackage={(pkgId) => {
@@ -134,11 +129,11 @@ export default function App() {
           }}
         />
 
-        {/* Section 9: Client Testimonials & Editorial Prep Journal */}
+        {/* Section 9: Pull-Quotes, Venues & Journal Notes */}
         <ReviewsSection />
         <JournalSection />
 
-        {/* Section 10: Date Availability, Instagram, FAQs & Footer */}
+        {/* Section 10: Get In Touch, Instagram & Museum Footer */}
         <ContactAndFooter
           selectedPackageId={selectedPackageId}
           selectedAddons={selectedAddons}
@@ -146,7 +141,7 @@ export default function App() {
         />
       </main>
 
-      {/* Mobile App-Style Fixed Bottom Navigation Dock */}
+      {/* Mobile Hairline Bottom Navigation Dock */}
       <MobileBottomNav onNavigate={scrollToTarget} />
     </div>
   );
