@@ -4,6 +4,8 @@ import Lenis from 'lenis';
 import LogoSplash from './components/LogoSplash';
 import Navbar from './components/Navbar';
 import HeroShowcase from './components/HeroShowcase';
+import BrandManifesto from './components/BrandManifesto';
+import StoryEssaysSection from './components/StoryEssaysSection';
 import PortfolioGrid from './components/PortfolioGrid';
 import ColorGradingShowcase from './components/ColorGradingShowcase';
 import ServicesSection from './components/ServicesSection';
@@ -64,21 +66,32 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#161618]">
-      {/* 2-Second Logo Splash Screen on Load & Every Refresh */}
+      {/* Phase 0: 2-Second Logo Splash Screen on Load & Every Refresh */}
       {!splashDone && <LogoSplash onComplete={() => setSplashDone(true)} />}
 
-      {/* Section 1: Sticky App-Style Header */}
+      {/* Section 1: Sticky App-Style Editorial Header */}
       <Navbar onNavigate={scrollToTarget} />
 
       <main>
-        {/* Section 2: Full-Bleed Video Hero (Mobile & Desktop) + Trust Fold */}
+        {/* Section 2: Split-Editorial Reel 3 Video Hero + Credibility Bar */}
         <HeroShowcase
           onViewPackages={() => scrollToTarget('#packages')}
           onBookConsultation={() => scrollToTarget('#contact')}
           onViewWork={() => scrollToTarget('#work')}
         />
 
-        {/* Section 3: Filterable Signature Portfolio Grid */}
+        {/* Brand Manifesto Band (House On The Clouds Editorial Philosophy) */}
+        <BrandManifesto />
+
+        {/* Section 3: Asymmetric Curated Real Story Essays & Monographs */}
+        <StoryEssaysSection
+          onInquireStory={(note) => {
+            setCustomSessionNote(note);
+            scrollToTarget('#contact');
+          }}
+        />
+
+        {/* Section 4: Filterable Photos & Videos Gallery */}
         <PortfolioGrid
           onBookSimilar={(note) => {
             setCustomSessionNote(note);
@@ -86,10 +99,7 @@ export default function App() {
           }}
         />
 
-        {/* Section 4: Interactive Color-Grading & Style Showcase */}
-        <ColorGradingShowcase />
-
-        {/* Section 5: Comprehensive Service Categories & Traditional Milestones */}
+        {/* Section 5: Comprehensive Creative Branches & Services */}
         <ServicesSection
           onInquireService={(title) => {
             setCustomSessionNote(`Service Inquiry: ${title}`);
@@ -97,10 +107,13 @@ export default function App() {
           }}
         />
 
-        {/* Section 6: Playable 7-Reel Cinema & 3D Album Contrast Band */}
+        {/* Section 6: Interactive Color-Grading & Light Study */}
+        <ColorGradingShowcase />
+
+        {/* Section 7: Matte Darkroom Cinema Reels & 3D Lay-Flat Album */}
         <CinemaDarkroomBand />
 
-        {/* Section 7: Transparent Packages, Session Storefront & Quote Builder */}
+        {/* Section 8: Transparent Packages, Single Sessions & Quote Builder */}
         <PackagesAndQuote
           selectedPackageId={selectedPackageId}
           onSelectPackage={(pkgId) => {
@@ -121,13 +134,11 @@ export default function App() {
           }}
         />
 
-        {/* Section 8: Client Testimonials, Google Reviews & Trust Proof */}
+        {/* Section 9: Client Testimonials & Editorial Prep Journal */}
         <ReviewsSection />
-
-        {/* Section 9: Studio Journal & Shoot Prep Guides */}
         <JournalSection />
 
-        {/* Section 10: Date Availability, Studio Contact, FAQs & Footer */}
+        {/* Section 10: Date Availability, Instagram, FAQs & Footer */}
         <ContactAndFooter
           selectedPackageId={selectedPackageId}
           selectedAddons={selectedAddons}
@@ -135,7 +146,7 @@ export default function App() {
         />
       </main>
 
-      {/* Mobile App-Style Fixed Bottom Navigation Bar */}
+      {/* Mobile App-Style Fixed Bottom Navigation Dock */}
       <MobileBottomNav onNavigate={scrollToTarget} />
     </div>
   );

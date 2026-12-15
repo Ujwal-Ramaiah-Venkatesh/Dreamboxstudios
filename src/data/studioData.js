@@ -13,13 +13,83 @@ export const STUDIO_INFO = {
 };
 
 export const NAV_ITEMS = [
+  { label: 'STORIES', href: '#essays' },
   { label: 'WORK', href: '#work' },
   { label: 'SERVICES', href: '#services' },
-  { label: 'STORIES', href: '#stories' },
+  { label: 'FILMS', href: '#stories' },
   { label: 'PACKAGES', href: '#packages' },
-  { label: 'JOURNAL', href: '#journal' },
-  { label: 'REVIEWS', href: '#reviews' },
   { label: 'CONTACT', href: '#contact' },
+];
+
+export const REAL_STORY_ESSAYS = [
+  {
+    id: 'story-wedding',
+    branch: 'Photography · Heritage Wedding',
+    title: 'Ananya & Vikram',
+    subtitle: 'Three days of silk, morning rain, and courtyard vows',
+    location: 'Taj West End, Bangalore',
+    cameraNotes: 'Leica SL2-S · Sony α1 · 35mm & 50mm Prime',
+    coverSrc: '/assets/gallery/photo-5.png',
+    narrative:
+      'Rather than staging portraits between rituals, we stayed quietly inside the rhythm of the family home—capturing unhurried glances before the muhurtham, warm brass reflections, and unscripted laughter long into the reception night.',
+    frames: [
+      '/assets/gallery/photo-5.png',
+      '/assets/gallery/photo-1.png',
+      '/assets/gallery/photo-9.png',
+      '/assets/gallery/photo-13.png',
+    ],
+  },
+  {
+    id: 'story-prewedding',
+    branch: 'Couple Essay · Destination',
+    title: 'Diya & Rohan',
+    subtitle: 'Quiet trails and mist-filtered daylight in the Western Ghats',
+    location: 'Chikmagalur & Nandi Hills',
+    cameraNotes: 'Sony α1 · Warm Heritage Film Grade',
+    coverSrc: '/assets/gallery/photo-6.png',
+    narrative:
+      'Set across quiet estate paths at dawn, this couple monograph strips away props and heavy posing—relying purely on wind, natural warmth, and unguarded connection.',
+    frames: [
+      '/assets/gallery/photo-6.png',
+      '/assets/gallery/photo-10.png',
+      '/assets/gallery/photo-23.png',
+      '/assets/gallery/photo-24.png',
+    ],
+  },
+  {
+    id: 'story-model',
+    branch: 'Editorial · Model & Couture',
+    title: 'Atelier Couture & Lookbook',
+    subtitle: 'Sculpted studio light, movement, and timeless fashion silhouettes',
+    location: 'Indiranagar Daylight Loft, Bangalore',
+    cameraNotes: 'Hasselblad X2D 100C · Feathered Octabox',
+    coverSrc: '/assets/gallery/photo-22.png',
+    narrative:
+      'Designed for fashion models, designers, and creative directors seeking international editorial polish—combining clean natural-window textures with sharp studio portraiture.',
+    frames: [
+      '/assets/gallery/photo-22.png',
+      '/assets/gallery/photo-4.png',
+      '/assets/gallery/photo-25.png',
+      '/assets/gallery/photo-26.png',
+    ],
+  },
+  {
+    id: 'story-maternity',
+    branch: 'Intimate Milestones · Maternity & Family',
+    title: 'Meera & Siddharth',
+    subtitle: 'Soft linen, quiet anticipation, and a new beginning at home',
+    location: 'Jayanagar & Indiranagar Studio',
+    cameraNotes: 'Canon EOS R5 · 50mm f/1.2 · Natural Light',
+    coverSrc: '/assets/gallery/photo-7.png',
+    narrative:
+      'An intimate, unhurried maternity and family essay photographed in calm afternoon daylight—preserving the tenderness of waiting for a new life.',
+    frames: [
+      '/assets/gallery/photo-7.png',
+      '/assets/gallery/photo-11.png',
+      '/assets/gallery/photo-16.png',
+      '/assets/gallery/photo-27.png',
+    ],
+  },
 ];
 
 // Single signature Home Hero video (Reel 3)

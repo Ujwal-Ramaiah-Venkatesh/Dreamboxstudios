@@ -3,7 +3,7 @@ import { BookOpen, Home, Image as ImageIcon, LayoutGrid, Phone } from 'lucide-re
 
 const APP_TABS = [
   { id: 'home', label: 'Home', href: '#top', icon: Home },
-  { id: 'services', label: 'Services', href: '#services', icon: LayoutGrid },
+  { id: 'stories', label: 'Stories', href: '#essays', icon: LayoutGrid },
   { id: 'gallery', label: 'Gallery', href: '#work', icon: ImageIcon },
   { id: 'packages', label: 'Packages', href: '#packages', icon: BookOpen },
   { id: 'contact', label: 'Contact', href: '#contact', icon: Phone },
@@ -15,8 +15,8 @@ export default function MobileBottomNav({ onNavigate }) {
   useEffect(() => {
     const sections = [
       { id: 'home', selector: '#top' },
+      { id: 'stories', selector: '#essays' },
       { id: 'gallery', selector: '#work' },
-      { id: 'services', selector: '#services' },
       { id: 'packages', selector: '#packages' },
       { id: 'contact', selector: '#contact' },
     ];
