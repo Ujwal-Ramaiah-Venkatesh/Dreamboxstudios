@@ -71,19 +71,6 @@ export default function Navbar({ onNavigate }) {
             </li>
           ))}
         </ul>
-
-        {/* Mobile Right Subtle Inquire Link */}
-        <a
-          href="#contact"
-          onClick={(e) => handleLinkClick(e, '#contact')}
-          className={`border-b pb-0.5 text-[10px] uppercase tracking-[0.22em] lg:hidden ${
-            scrolled
-              ? 'border-[#7C5D43] text-[#141413]'
-              : 'border-white/40 text-white'
-          }`}
-        >
-          INQUIRE
-        </a>
       </nav>
     </header>
   );

@@ -34,7 +34,7 @@ Design the Dreambox Studios digital flagship (`@dreambox_studio.in`, Bangalore) 
 
 ### Section 1: Whisper-Quiet Header & Mobile Hairline Dock
 - Transparent over hero transitioning to `bg-[#FAF9F6]/92 backdrop-blur-md` with a `1px` hairline border on scroll.
-- Clean desktop text links (`STORIES`, `PHOTOGRAPHY`, `DISCIPLINES`, `FILMS`, `INVESTMENT`, `INQUIRE`) and a subtle mobile `INQUIRE` link—no `MENU` hamburger button or drawer needed.
+- Clean desktop text links (`STORIES`, `PHOTOGRAPHY`, `DISCIPLINES`, `FILMS`, `INVESTMENT`, `INQUIRE`) and a clean brand-only mobile top bar (zero `MENU` or `INQUIRE` buttons on top).
 - Mobile hairline 5-tab dock (`Home`, `Stories`, `Archive`, `Films`, `Inquire`) with subtle active underline indicator.
 
 ### Section 2: Full-Screen Cinematic Video Hero (Reel 3 Only)
